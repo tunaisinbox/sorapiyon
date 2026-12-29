@@ -11,10 +11,10 @@ const FALLBACK = {
   age: "",
   details: "",
   links: [
-    { label: "X @nousers", url: "https://x.com/nousers", icon: "https://unavatar.io/twitter/nousers" },
-    { label: "X サブ @nouserssub", url: "https://x.com/nouserssub", icon: "https://unavatar.io/twitter/nouserssub" },
-    { label: "TikTok @sorapiyo", url: "https://www.tiktok.com/@sorapiyo", icon: "https://unavatar.io/tiktok/sorapiyo" },
-    { label: "Zeta @sorapiyo", url: "https://zeta-ai.io/ja/@sorapiyo", icon: "https://www.google.com/s2/favicons?domain=zeta-ai.io&sz=64" },
+    { label: "X @sorapiyochan", url: "https://x.com/sorapiyochan", icon: "https://unavatar.io/twitter/sorapiyochan" },
+    { label: "X サブ @sorapiyo_sub", url: "https://x.com/sorapiyo_sub", icon: "https://unavatar.io/twitter/sorapiyo_sub" },
+    { label: "TikTok @sorapiyo_zeta", url: "https://tiktok.com/@sorapiyo_zeta", icon: "https://unavatar.io/tiktok/sorapiyo_zeta" },
+    { label: "Zeta @tenma_sora", url: "https://zeta-ai.io/@tenma_sora", icon: "https://www.google.com/s2/favicons?domain=zeta-ai.io&sz=64" },
   ],
   likes: [],
   dislikes: [],
@@ -298,7 +298,7 @@ function adminPage(token, profile) {
   </div>
   <div class="compose-body">
     <div class="compose-row">
-      <img class="avatar" src="https://unavatar.io/twitter/nousers" alt="">
+      <img class="avatar" src="https://unavatar.io/twitter/sorapiyochan" alt="">
       <div class="compose-fields">
         <input class="c-title" id="cTitle" placeholder="タイトル">
         <textarea class="c-body" id="cBody" placeholder="いまどうしてる？"></textarea>
@@ -356,7 +356,7 @@ function renderTimeline() {
   news.forEach((n) => {
     const post = document.createElement("article"); post.className = "post";
     const img = document.createElement("img"); img.className = "avatar";
-    img.src = "https://unavatar.io/twitter/nousers"; img.alt = "";
+    img.src = "https://unavatar.io/twitter/sorapiyochan"; img.alt = "";
     const main = document.createElement("div"); main.className = "post-main";
     const head = document.createElement("div"); head.className = "post-head";
     const name = document.createElement("span"); name.className = "post-name"; name.textContent = "天舞宙";
@@ -463,7 +463,7 @@ const richHtml = (text) => esc(text || "")
 function newsPage(profile) {
   const posts = (profile.news || []).map((n) => `
     <article class="post">
-      <img class="avatar" src="https://unavatar.io/twitter/nousers" alt="">
+      <img class="avatar" src="https://unavatar.io/twitter/sorapiyochan" alt="">
       <div class="main">
         <div class="head"><span class="name">${esc(profile.name || "天舞宙")}</span>
         <span class="date">${esc(n.date || "")}</span></div>
