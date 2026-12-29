@@ -507,6 +507,18 @@ function newsPage(profile) {
 
 export default {
   async fetch(request, env) {
+    const url0 = new URL(request.url);
+    if (url0.pathname === "/api/verify-necaptcha" && request.method === "POST") {
+      const { token } = await request.json().catch(() => ({}));
+      if (!env.NECAPTCHA_SECRET) return new Response("secret not set", { status: 500 });
+      const r = await fetch("https://secure.nekobox.jp/api/verify", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ site: "sorapiyo", secret: env.NECAPTCHA_SECRET, token }),
+      });
+      const ok = (await r.json().catch(() => ({}))).ok;
+      if (!ok) return new Response("認証してください", { status: 403 });
+      return new Response("ok", { headers: { "set-cookie": "necaptcha_ok=1; Path=/; Max-Age=3600; SameSite=Lax" } });
+    }
     const url = new URL(request.url);
     let profile = FALLBACK;
     try {
